@@ -21,48 +21,6 @@ return {
     -- }}}
 
     --------------------------------------------------------------------------
-    -- {{{ Exafunction/windsurf.vim
-    {
-        'Exafunction/windsurf.vim',
-        cmd = "Codeium",
-        config = function()
-            vim.g.codeium_disable_bindings = 1
-            vim.keymap.set('i', '<C-c>',
-                function() return vim.fn['codeium#Accept']() end,
-                { expr = true, silent = true, noremap = true })
-            vim.keymap.set('i', '<C-f>',
-                function() return vim.fn['codeium#CycleCompletions'](1) end,
-                { expr = true, silent = true, noremap = true })
-            vim.keymap.set('i', '<C-g>',
-                function() return vim.fn['codeium#CycleCompletions'](-1) end,
-                { expr = true, silent = true, noremap = true })
-            -- vim.keymap.set('i', '<C-x>',
-            --     function() return vim.fn['codeium#Clear']() end,
-            --     { expr = true, silent = true, noremap = true })
-            -- vim.keymap.set('i', '<C-]>',
-            --     function() return vim.fn['codeium#Complete']() end,
-            --     { expr = true, silent = true, noremap = true })
-        end
-    },
-    -- }}}
-
-    --------------------------------------------------------------------------
-    -- {{{ monkoose/neocodeium
-    {
-        "monkoose/neocodeium",
-        cmd = "Neocodeium",
-        config = function()
-            local neocodeium = require("neocodeium")
-            neocodeium.setup()
-            vim.keymap.set("i", "<C-c>", neocodeium.accept)
-            vim.keymap.set("i", "<C-f>", neocodeium.cycle)
-            vim.keymap.set("i", "<C-j>", neocodeium.accept_word)
-            vim.keymap.set("i", "<C-l>", neocodeium.accept_line)
-        end,
-    },
-    -- }}}
-
-    --------------------------------------------------------------------------
     -- {{{ milanglacier/minuet-ai.nvim
     {
         'milanglacier/minuet-ai.nvim',
@@ -100,7 +58,7 @@ return {
                 -- after_cursor_filter_length = 20,
                 provider_options = {
                     gemini = {
-                        model = "gemini-2.5-flash-lite",
+                        model = "gemini-3.5-flash-lite",
                         stream = true,
                         api_key = "GEMINI_API_KEY",
                         optional = {
@@ -183,23 +141,6 @@ return {
                 },
 
             }
-        end,
-    },
-    -- }}}
-
-    --------------------------------------------------------------------------
-    -- {{{ supermaven-inc/supermaven-nvim
-    {
-        "supermaven-inc/supermaven-nvim",
-        lazy = true,
-        cmd = "SupermavenStart",
-        config = function()
-            require("supermaven-nvim").setup({
-                keymaps = {
-                    accept_suggestion = "<C-c>",
-                    accept_word = "<C-j>",
-                },
-            })
         end,
     },
     -- }}}
